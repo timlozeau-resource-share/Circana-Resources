@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIQ Post-IPO Marketing Intelligence Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-[#00A6A6]">NIQ Post-IPO Marketing Intelligence</h1>
+            <p class="text-gray-600 mt-1">Tracking marketing shifts and competitive benchmarks after the initial public offering.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-2 text-[#00A6A6]">1. Topline Digital Traffic & Momentum</h2>
+                <p class="text-gray-600 mb-6">This section provides a high-level view of brand discovery and overall digital health post-IPO. We're monitoring the immediate impact on web traffic and user engagement to gauge initial market reaction.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="md:col-span-2 bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-2">Total Visits (YoY)</h3>
+                        <p class="text-sm text-gray-500 mb-4">A rising trend indicates successful top-funnel campaign impact and growing brand awareness following the IPO.</p>
+                        <div class="chart-container h-64">
+                            <canvas id="totalVisitsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="grid grid-rows-2 gap-6">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center flex flex-col justify-center">
+                            <h3 class="font-semibold text-lg">Unique Visitors</h3>
+                            <p class="text-4xl font-bold text-[#F25C05] mt-2">1.2M</p>
+                            <p class="text-sm text-gray-500 mt-1">A surge in unique visitors signals new brand discovery, likely driven by paid and earned media attention.</p>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg text-center flex flex-col justify-center">
+                             <h3 class="font-semibold text-lg">Bounce Rate</h3>
+                            <div class="chart-container h-32">
+                                <canvas id="bounceRateChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-2 text-[#00A6A6]">2. Paid Search & Display Investment</h2>
+                <p class="text-gray-600 mb-6">Here, we analyze the tactical use of paid channels. Shifts in spending, keyword focus, and ad messaging reveal NIQ's strategic priorities and how they are positioning themselves in the market post-IPO.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-2">Paid Search Spend (Pre vs. Post-IPO)</h3>
+                        <p class="text-sm text-gray-500 mb-4">Increased spending on non-branded terms suggests a push for new customer acquisition and market expansion.</p>
+                        <div class="chart-container">
+                            <canvas id="paidSearchSpendChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-lg mb-2">Top Post-IPO Paid Keywords</h3>
+                        <p class="text-sm text-gray-500 mb-4">The active value propositions being tested in the market. A pivot towards terms like "AI" indicates a strategic shift in messaging.</p>
+                        <ul class="space-y-3 mt-4">
+                            <li class="flex items-center"><span class="text-sm font-semibold bg-[#75B79E] text-white rounded-full px-3 py-1 mr-3">1</span> AI-Powered Consumer Intelligence</li>
+                            <li class="flex items-center"><span class="text-sm font-semibold bg-[#F2B705] text-white rounded-full px-3 py-1 mr-3">2</span> NIQ Retail Data Solutions</li>
+                            <li class="flex items-center"><span class="text-sm font-semibold bg-[#F25C05] text-gray-800 rounded-full px-3 py-1 mr-3">3</span> Post-IPO Market Analytics</li>
+                            <li class="flex items-center"><span class="text-sm font-semibold bg-gray-300 text-gray-700 rounded-full px-3 py-1 mr-3">4</span> Global Consumer Behavior Trends</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-1 lg:col-span-1 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-2 text-[#00A6A6]">3. Channel Mix Shift</h2>
+                <p class="text-gray-600 mb-4">This chart pinpoints where marketing focus is being reallocated across digital channels. A significant change in the mix can signal a major strategic pivot.</p>
+                <div class="chart-container">
+                    <canvas id="channelMixChart"></canvas>
+                </div>
+            </div>
+
+            <div class="md:col-span-1 lg:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-2 text-[#00A6A6]">4. Competitive Benchmark</h2>
+                <p class="text-gray-600 mb-4">We're evaluating NIQ's performance against key competitors to understand its relative market position and momentum following the IPO.</p>
+                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Share of Voice (Paid Search)</h3>
+                        <p class="text-sm text-gray-500 mb-4">This shows NIQ's visibility in paid search auctions vs. its main rivals. An increase indicates a more aggressive market presence.</p>
+                        <div class="chart-container h-64">
+                            <canvas id="sovChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold text-lg mb-2">Traffic Growth Rate (MoM)</h3>
+                        <p class="text-sm text-gray-500 mb-4">Comparing monthly traffic growth helps assess if the IPO is generating more market interest for NIQ relative to its peers.</p>
+                        <div class="chart-container h-64">
+                            <canvas id="growthRateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-2xl font-bold mb-2 text-[#00A6A6]">5. Post-IPO Campaign Monitoring</h2>
+                <p class="text-gray-600 mb-6">This is a narrative pulse check to understand and react to real-time messaging and campaign effectiveness. We monitor messaging themes and keyword trends to catch strategic shifts as they happen.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-8">
+                    <div class="text-center p-4 border-2 border-dashed border-[#75B79E] rounded-lg">
+                        <h3 class="font-semibold">Ad Copy & Meta Descriptions</h3>
+                        <p class="text-sm text-gray-500">Source</p>
+                    </div>
+                    <div class="text-2xl font-bold text-[#00A6A6]">&rarr;</div>
+                    <div class="text-center p-4 bg-[#75B79E] text-white rounded-lg shadow">
+                        <h3 class="font-semibold">Messaging Themes</h3>
+                        <p class="text-sm opacity-80">"Digital Reinvention", "AI"</p>
+                    </div>
+                    <div class="text-2xl font-bold text-[#00A6A6]">&rarr;</div>
+                    <div class="text-center p-4 bg-[#F2B705] text-white rounded-lg shadow">
+                        <h3 class="font-semibold">Keyword Clustering</h3>
+                        <p class="text-sm opacity-80">"IPO + Industry", "NIQ + Tech"</p>
+                    </div>
+                     <div class="text-2xl font-bold text-[#00A6A6]">&rarr;</div>
+                    <div class="text-center p-4 bg-[#F25C05] text-white rounded-lg shadow">
+                        <h3 class="font-semibold">Surge Watch</h3>
+                        <p class="text-sm opacity-80">Flag unusual traffic spikes</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="bg-white mt-12">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500">
+            <p>&copy; 2025 NIQ Marketing Intelligence. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            }
+                            return label;
+                        }
+                    }
+                }
+            }
+        };
+
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = '';
+                }
+                currentLine += word + ' ';
+            });
+            lines.push(currentLine.trim());
+            return lines;
+        };
+        
+        const energeticPalette = {
+            teal: '#00A6A6',
+            mint: '#75B79E',
+            yellow: '#F2E205',
+            gold: '#F2B705',
+            orange: '#F25C05',
+            lightGray: '#F3F4F6',
+            darkGray: '#1F2937'
+        };
+
+        new Chart(document.getElementById('totalVisitsChart'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+                datasets: [{
+                    label: 'Total Visits',
+                    data: [65000, 59000, 80000, 81000, 92000, 105000, 120000],
+                    borderColor: energeticPalette.teal,
+                    backgroundColor: energeticPalette.teal + '33',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+
+        new Chart(document.getElementById('bounceRateChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Bounce Rate', 'Engaged'],
+                datasets: [{
+                    data: [42, 58],
+                    backgroundColor: [energeticPalette.orange, energeticPalette.lightGray],
+                    borderColor: ['#ffffff'],
+                    borderWidth: 2,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipTitleCallback.plugins.tooltip
+                }
+            }
+        });
+
+        new Chart(document.getElementById('paidSearchSpendChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Branded Keywords', 'Non-Branded Keywords'],
+                datasets: [
+                    {
+                        label: 'Pre-IPO',
+                        data: [85000, 45000],
+                        backgroundColor: energeticPalette.mint,
+                    },
+                    {
+                        label: 'Post-IPO',
+                        data: [95000, 75000],
+                        backgroundColor: energeticPalette.teal,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+        
+        const channelLabels = ['Organic Search', 'Paid Search', 'Display', 'Referral', 'Social', 'Direct'];
+        new Chart(document.getElementById('channelMixChart'), {
+            type: 'doughnut',
+            data: {
+                labels: channelLabels.map(wrapLabel),
+                datasets: [{
+                    label: 'Channel Mix',
+                    data: [35, 25, 15, 10, 10, 5],
+                    backgroundColor: [
+                        energeticPalette.teal,
+                        energeticPalette.mint,
+                        energeticPalette.gold,
+                        energeticPalette.orange,
+                        energeticPalette.yellow,
+                        '#cccccc'
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        new Chart(document.getElementById('sovChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Brand Visibility', 'Ad Volume', 'Keyword Coverage', 'Social Mentions'],
+                datasets: [
+                    {
+                        label: 'NIQ',
+                        data: [8, 7, 9, 8],
+                        backgroundColor: energeticPalette.teal + '4D',
+                        borderColor: energeticPalette.teal,
+                        pointBackgroundColor: energeticPalette.teal,
+                    },
+                    {
+                        label: 'Circana',
+                        data: [7, 8, 6, 7],
+                        backgroundColor: energeticPalette.gold + '4D',
+                        borderColor: energeticPalette.gold,
+                        pointBackgroundColor: energeticPalette.gold,
+                    },
+                    {
+                        label: 'Numerator',
+                        data: [6, 6, 7, 5],
+                        backgroundColor: energeticPalette.orange + '4D',
+                        borderColor: energeticPalette.orange,
+                        pointBackgroundColor: energeticPalette.orange,
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        new Chart(document.getElementById('growthRateChart'), {
+            type: 'bar',
+            data: {
+                labels: ['NIQ', 'Circana', 'Numerator', 'YouGov'],
+                datasets: [
+                    {
+                        label: 'Traffic Growth (MoM)',
+                        data: [15, 8, 6, 4],
+                        backgroundColor: energeticPalette.mint,
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback,
+                scales: { x: { beginAtZero: true } }
+            }
+        });
+
+    </script>
+</body>
+</html>
